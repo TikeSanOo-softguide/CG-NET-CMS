@@ -811,7 +811,7 @@ export default function HomePage() {
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-[12px] bg-white p-2 shadow-md ring-1 ring-white/40">
               <img
                 src="/assets/logo/logo.svg"
-                alt="Yaung Ni Oo logo"
+                alt="Chen Guang logo"
                 className="h-full w-full object-contain"
                 loading="lazy"
               />

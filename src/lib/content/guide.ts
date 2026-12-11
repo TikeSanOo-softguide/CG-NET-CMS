@@ -1,6 +1,5 @@
-import { Download, UserPlus, BarChart2, CreditCard, AlertCircle } from 'lucide-react'
+import { Download, UserPlus, BarChart2, CreditCard, AlertCircle, ArrowLeftRight, Smartphone, Receipt, Wifi } from 'lucide-react'
 
-// 👇 ဒီနေရာမှာ export const appGuideContent ဆိုပြီး ပါရှိရပါမယ်
 export const appGuideContent = {
   // 1. Overview & Steps Guides
   downloadLinks: [
@@ -111,4 +110,83 @@ export const appGuideContent = {
     { id: '9', questionKey: 'appGuide.faq.9.question', answerKey: 'appGuide.faq.9.answer' },
     { id: '10', questionKey: 'appGuide.faq.10.question', answerKey: 'appGuide.faq.10.answer' },
   ],
+
+  register: {
+    steps: [
+      {
+        title: "Download App",
+        description: "Install Chen Guang App",
+        icon: UserPlus,
+        image: "/assets/app-guide/register-1.png",
+      },
+      {
+        title: "Create Account",
+        description: "Enter phone number",
+        icon: UserPlus,
+        image: "/assets/app-guide/register-2.png",
+      },
+      {
+        title: "Verify OTP",
+        description: "Confirm verification",
+        icon: UserPlus,
+        image: "/assets/app-guide/register-3.png",
+      },
+    ],
+  },
+     
+  broadband: {
+      steps: [
+      {
+        title: "Choose Broadband",
+        description: "Select broadband menu",
+        icon: Wifi,
+        image: "/assets/app-guide/broadband-1.png",
+      },
+      {
+        title: "Choose Package",
+        description: "Select package",
+        icon: Wifi,
+        image: "/assets/app-guide/broadband-2.png",
+      },
+    ],
+  },
+     
+  bill: {
+    steps: [
+      {
+        title: "Open Bill Section",
+        description: "Choose bill payment",
+        icon: Receipt,
+        image: "/assets/app-guide/bill-1.png",
+      },
+      {
+        title: "Confirm Payment",
+        description: "Pay your bill",
+        icon: Receipt,
+        image: "/assets/app-guide/bill-2.png",
+      },
+    ],
+  },
+     
+  topup: {
+    steps: [
+      {
+        title: "Choose Top Up",
+        description: "Select topup service",
+        icon: Smartphone,
+        image: "/assets/app-guide/topup-1.png",
+      },
+    ],
+  },
+     
+  transfer: {
+    steps: [
+      {
+        title: "Transfer Money",
+        description: "Select transfer service",
+        icon: ArrowLeftRight,
+        image: "/assets/app-guide/transfer-1.png",
+      },
+    ],
+  },
 } as const

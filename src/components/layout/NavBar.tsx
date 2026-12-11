@@ -162,12 +162,12 @@ export function NavBar() {
                 <Link
                   to="/"
                   onClick={closeMobileMenu}
-                  aria-label="Yaung Ni Oo home"
+                  aria-label="Chen Guang home"
                   className="flex h-12 items-center justify-center"
                 >
                   <img
                     src="/assets/logo/logo.svg"
-                    alt="Yaung Ni Oo logo"
+                    alt="Chen Guang logo"
                     className="block h-[30px] w-auto"
                     loading="lazy"
                   />

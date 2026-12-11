@@ -6,10 +6,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background pt-[env(safe-area-inset-top)]">
       <div className="container flex h-14 items-center justify-between gap-2 overflow-visible sm:gap-4 md:h-16">
-        <Link to="/" className="flex h-full shrink-0 items-center" aria-label="Yaung Ni Oo Home">
+        <Link to="/" className="flex h-full shrink-0 items-center" aria-label="Chen Guang Home">
           <img
             src="/assets/logo/logo.svg"
-            alt="Yaung Ni Oo logo"
+            alt="Chen Guang logo"
             className="block h-[38px] w-auto"
             loading="lazy"
           />
