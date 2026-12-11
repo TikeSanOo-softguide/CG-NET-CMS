@@ -193,6 +193,8 @@ export const officeResponseSchema = z.object({
         name: bilingualStringSchema,
         address: bilingualStringSchema,
         phone_numbers: z.array(z.string()).default([]),
+        latitude: z.union([z.number(), z.string()]).nullable().optional(),
+        longitude: z.union([z.number(), z.string()]).nullable().optional(),
         longtitude: z.union([z.number(), z.string()]).nullable().optional(),
         lattitude: z.union([z.number(), z.string()]).nullable().optional(),
         social_links: officeSocialLinksSchema,

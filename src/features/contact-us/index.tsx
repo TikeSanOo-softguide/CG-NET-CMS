@@ -48,8 +48,8 @@ function CardEmptyState({ title, description }: { title: string; description: st
 }
 
 function getCoords(office: Office) {
-  const lat = Number(office.lattitude)
-  const lng = Number(office.longtitude)
+  const lat = Number(office.latitude ?? office.lattitude)
+  const lng = Number(office.longitude ?? office.longtitude)
   return Number.isFinite(lat) && Number.isFinite(lng) && (lat !== 0 || lng !== 0)
     ? { lat, lng }
     : null
@@ -214,7 +214,7 @@ function LocationCard({ office }: { office?: Office }) {
               href={googleMapsUrl(coords.lat, coords.lng)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-app-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
               <Navigation className="h-3.5 w-3.5" />
               {t('contact.getDirections', 'Directions')}
