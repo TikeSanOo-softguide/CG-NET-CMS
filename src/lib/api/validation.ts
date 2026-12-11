@@ -178,6 +178,29 @@ export const contactResponseSchema = z.object({
     .default([]),
 })
 
+const officeSocialLinksSchema = z.preprocess(
+  (value) => (Array.isArray(value) && value.length === 0 ? {} : value),
+  z.record(z.string(), z.string()).default({})
+)
+
+export const officeResponseSchema = z.object({
+  success: z.boolean().default(true),
+  data: z
+    .array(
+      z.object({
+        id: z.union([z.number(), z.string()]).transform(Number),
+        code: z.string().default(''),
+        name: bilingualStringSchema,
+        address: bilingualStringSchema,
+        phone_numbers: z.array(z.string()).default([]),
+        longtitude: z.union([z.number(), z.string()]).nullable().optional(),
+        lattitude: z.union([z.number(), z.string()]).nullable().optional(),
+        social_links: officeSocialLinksSchema,
+      })
+    )
+    .default([]),
+})
+
 export const appVersionSchema = z.object({
   id: z.union([z.number(), z.string()]).transform(Number),
   platform: z.enum(['android', 'ios']),

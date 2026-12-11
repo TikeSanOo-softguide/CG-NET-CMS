@@ -104,7 +104,7 @@ export function isHttpsUrl(url: string): boolean {
  */
 export function devLog(...args: unknown[]): void {
   if (import.meta.env.DEV) {
-    console.warn('[Yaung Ni Oo DEV]', ...args)
+    console.warn('[Chen Guang DEV]', ...args)
   }
 }
 

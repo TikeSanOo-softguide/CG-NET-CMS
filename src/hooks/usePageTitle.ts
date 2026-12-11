@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const APP_NAME = (import.meta.env.VITE_APP_NAME as string) ?? 'Yaung Ni Oo'
+const APP_NAME = (import.meta.env.VITE_APP_NAME as string) ?? 'Chen Guang'
 
 export function usePageTitle(title?: string) {
   useEffect(() => {

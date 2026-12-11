@@ -132,3 +132,14 @@ export interface Contact {
   id: number
   contact_point: string
 }
+
+export interface Office {
+  id: number
+  code: string
+  name: BilingualString
+  address: BilingualString
+  phone_numbers: string[]
+  longtitude?: number | string | null
+  lattitude?: number | string | null
+  social_links: Record<string, string>
+}

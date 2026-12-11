@@ -109,7 +109,7 @@
     "downloadDesc": "通过手机即可管理您的账户、支付账单并获取支持服务。",
     "downloadSub1": "晨光 是您完善的宽带管理助手 — 可实时跟踪使用情况、查看账单、在线支付以及监控您的网络连接状态。",
     "downloadItem": "随时随地保持连接。",
-    "downloadHead": "立即下载 YNO 应用！",
+    "downloadHead": "立即下载 Chen Guang 应用！",
     "downloadHeadSub": "支持 iOS 和 Android — 不到一分钟即可完成安装，并使用您的手机号码登录。",
     "downloadSub2": "旨在跟踪使用情况、查看账单并监控您的连接。",
     "downloadSub3": "状态，并提供实时更新。",
@@ -118,12 +118,12 @@
     "ctaButton": "联系 晨光",
     "more": "更多",
     "viewAllGallery": "查看全部图库",
-    "highlight1": "所有 Yaung Ni Oo 客户均可免费下载和使用",
+    "highlight1": "所有 Chen Guang 客户均可免费下载和使用",
     "highlight2": "支持英语、缅甸语与中文的多语言界面",
     "highlight3": "通过 OTP 验证安全登录"
   },
   "downloadCard": {
-    "title": "下载 Yaung Ni Oo 应用程序",
+    "title": "下载 Chen Guang 应用程序",
     "description": "实时管理您的宽带、查看账单、追踪使用情况并监控网络连接状态。",
     "downloadApp": "下载应用",
     "downloadAndroid": "下载 Android 版",
@@ -142,7 +142,7 @@
     "title": "宽带套餐",
     "subtitle": "简单透明的定价，满足各种需求",
     "pageTitle": "套餐 - 晨光",
-    "detailPageTitle": "套餐详情 - Yaung Ni Oo",
+    "detailPageTitle": "套餐详情 - Chen Guang",
     "download": "下载",
     "upload": "上传",
     "fup": "流量政策",
@@ -176,9 +176,9 @@
   },
   "news": {
     "title": "新闻与动态",
-    "subtitle": "了解 Yaung Ni Oo 最新资讯",
+    "subtitle": "了解 Chen Guang 最新资讯",
     "pageTitle": "新闻 - 晨光",
-    "detailPageTitle": "新闻 - Yaung Ni Oo",
+    "detailPageTitle": "新闻 - Chen Guang",
     "publishedOn": "发布于",
     "category": "分类",
     "backToNews": "返回新闻",
@@ -208,7 +208,7 @@
     "title": "加入我们",
     "subtitle": "共建缅甸互联未来",
     "pageTitle": "招聘 - 晨光",
-    "detailPageTitle": "职位详情 - Yaung Ni Oo",
+    "detailPageTitle": "职位详情 - Chen Guang",
     "openPositions": "在招职位",
     "department": "部门",
     "location": "地点",
@@ -220,7 +220,7 @@
     "responsibilities": "工作职责",
     "noPositions": "目前暂无空缺职位",
     "noPositionsDesc": "我们始终欢迎优秀人才。请将简历发送至 careers@cgnet.com.mm",
-    "whyJoin": "为什么加入 Yaung Ni Oo？",
+    "whyJoin": "为什么加入 Chen Guang？",
     "benefit1": "有竞争力的薪资",
     "benefit1Desc": "市场化薪酬，并提供绩效奖金。",
     "benefit2": "成长机会",
@@ -236,7 +236,7 @@
     "title": "應用程式指南",
     "detailStep": "詳細步驟",
     "faqs": "常見問題",
-    "subtitle": "幾分鐘內即可開始使用 Yaung Ni Oo 應用程式",
+    "subtitle": "幾分鐘內即可開始使用 Chen Guang 應用程式",
     "pageTitle": "應用程式指南 - 晨光",
     "downloadApp": "下載應用程式",
     "iosApp": "App Store",
@@ -252,11 +252,11 @@
     "faqTitle": "常見問題",
     "guides": {
       "1": {
-        "title": "下载 Yaung Ni Oo App",
-        "description": "从 App Store（iOS）或 Google Play（Android）下载 Yaung Ni Oo 手机应用。",
+        "title": "下载 Chen Guang App",
+        "description": "从 App Store（iOS）或 Google Play（Android）下载 Chen Guang 手机应用。",
         "steps": [
           "打开 App Store 或 Google Play",
-          "搜索“Yaung Ni Oo”",
+          "搜索“Chen Guang”",
           "点击“获取”或“安装”",
           "安装完成后打开 App"
         ]
@@ -265,7 +265,7 @@
         "title": "创建账户",
         "description": "使用与您的订阅绑定的手机号码注册账户。",
         "steps": [
-          "打开 Yaung Ni Oo App",
+          "打开 Chen Guang App",
           "点击“注册”",
           "输入您的手机号码",
           "设置密码",
@@ -276,7 +276,7 @@
         "title": "查看使用情况",
         "description": "在首页实时查看您的流量使用量、网速和服务状态。",
         "steps": [
-          "登录 Yaung Ni Oo App",
+          "登录 Chen Guang App",
           "打开首页",
           "点击“使用详情”查看详细信息"
         ]
@@ -353,7 +353,7 @@
     "ourMission": "我们的使命",
     "ourVision": "我们的愿景",
     "ourTeam": "认识我们的团队",
-    "ourStats": "Yaung Ni Oo 数据一览",
+    "ourStats": "Chen Guang 数据一览",
     "ourStory": "我们的历程",
     "tagline": "我們致力於為家庭和企業提供可靠的高速互聯網服務",
     "mission": "我們的使命是透過無縫的在線體驗、尖端技術和卓越的客戶服務，將您與最重要的人和事連接起來。",
@@ -393,9 +393,11 @@
     "contactInfoSubtitle": "您可以通过以下任何渠道联系我们。",
     "complaintQrTitle": "投诉与支持 QR 码",
     "complaintQrDesc": "使用您的手机相机扫描此二维码以打开我们的投诉渠道。请分享您的问题、账户详细信息和联系号码 — 我们的支持团队将在 24 小时内跟进处理。",
-    "socialMediaTitle": "在社交媒体上关注 Yaung Ni Oo",
+    "socialMediaTitle": "在社交媒体上关注 Chen Guang",
     "socialMediaSubtitle": "随时获取最新消息、促销活动和服务提醒。",
     "companyLocationTitle": "公司位置",
+    "noLocation": "暂无位置信息",
+    "noCoordinates": "此办公室尚无经纬度信息。",
     "form": {
       "name": "姓名",
       "namePlaceholder": "请输入您的姓名",
@@ -452,7 +454,7 @@
     "loading": "加载中..."
   },
   "footer": {
-    "company": "Yaung Ni Oo",
+    "company": "Chen Guang",
     "tagline": "以快速、可靠的光纤宽带连接缅甸。",
     "line1": "总部位于缅甸勐拉市",
     "line2": "服务遍及全球。",
