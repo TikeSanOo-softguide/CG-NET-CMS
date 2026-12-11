@@ -139,6 +139,8 @@ export interface Office {
   name: BilingualString
   address: BilingualString
   phone_numbers: string[]
+  latitude?: number | string | null
+  longitude?: number | string | null
   longtitude?: number | string | null
   lattitude?: number | string | null
   social_links: Record<string, string>
