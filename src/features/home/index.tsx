@@ -808,11 +808,11 @@ export default function HomePage() {
       >
         <div className="relative overflow-hidden rounded-[12px] bg-gradient-font px-5 py-4 text-center sm:px-8 md:px-16 md:py-5">
           <div className="relative">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-[12px] bg-white p-2 shadow-md ring-1 ring-white/40">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white p-2 shadow-md ring-1 ring-white/40">
               <img
-                src="/assets/logo/logo.svg"
+                src="/assets/logo/cg-net-logo.png"
                 alt="Chen Guang logo"
-                className="h-full w-full object-contain"
+                className="h-full w-full rounded-[12px] object-contain"
                 loading="lazy"
               />
             </span>

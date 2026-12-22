@@ -11,7 +11,7 @@ import { submitDeleteAccountRequest } from '@/lib/api/delete-account.api'
 import { AlertTriangle, CheckCircle2, ShieldCheck, UserX } from 'lucide-react'
 
 const fieldClassName =
-  'w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-app-primary'
+  'w-full rounded-lg border border-input bg-background px-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-app-primary'
 const myanmarPhoneRegex = /^\+959\d{7,9}$/
 const chinaPhoneRegex = /^\+861[3-9]\d{9}$/
 
@@ -22,6 +22,7 @@ export default function DeleteAccountPage() {
   const title = t('deleteAccount.title')
   const successTitle = t('deleteAccount.successTitle')
   const [reason, setReason] = useState('')
+  const [username, setUsername] = useState('')
   const [phoneCountry, setPhoneCountry] = useState<PhoneCountry>('mm')
   const [phoneNumber, setPhoneNumber] = useState('')
   const [additionalInformation, setAdditionalInformation] = useState('')
@@ -29,6 +30,7 @@ export default function DeleteAccountPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [requestSubmitted, setRequestSubmitted] = useState(false)
   const [validationErrors, setValidationErrors] = useState({
+    username: false,
     phoneNumber: false,
     phoneNumberInvalid: false,
     reason: false,
@@ -59,6 +61,7 @@ export default function DeleteAccountPage() {
         ? myanmarPhoneRegex.test(internationalPhoneNumber)
         : chinaPhoneRegex.test(internationalPhoneNumber)
     const errors = {
+      username: !username.trim(),
       phoneNumber: !phoneNumber.trim(),
       phoneNumberInvalid: Boolean(phoneNumber.trim()) && !isPhoneNumberValid,
       reason: !reason,
@@ -73,6 +76,7 @@ export default function DeleteAccountPage() {
     try {
       const additionalInfo = additionalInformation.trim()
       await submitDeleteAccountRequest({
+        username: username.trim(),
         phone_number: internationalPhoneNumber,
         reason,
         ...(additionalInfo ? { additional_information: additionalInfo } : {}),
@@ -105,19 +109,21 @@ export default function DeleteAccountPage() {
                 to="/delete-account"
                 onClick={() => {
                   setRequestSubmitted(false)
+                  setUsername('')
                   setPhoneCountry('mm')
                   setPhoneNumber('')
                   setReason('')
                   setAdditionalInformation('')
                   setConsent(false)
                   setValidationErrors({
+                    username: false,
                     phoneNumber: false,
                     phoneNumberInvalid: false,
                     reason: false,
                     consent: false,
                   })
                 }}
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-app-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-app-primary/90"
+                className="inline-flex h-10 items-center justify-center rounded-lg bg-app-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-app-primary/90"
               >
                 {t('nav.home')}
               </Link>
@@ -132,31 +138,65 @@ export default function DeleteAccountPage() {
     <main>
       <PageHeader title={title} />
       <section className="container py-8 md:py-12">
-        <div className="mx-auto grid max-w-3xl grid-cols-1 items-center gap-4">
+        <div className="mx-auto grid max-w-4xl grid-cols-1 items-center gap-4">
           <Card className="overflow-hidden border-border bg-card text-card-foreground shadow-soft">
             <CardContent className="space-y-5 p-4 sm:p-6">
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 <header className="space-y-2 text-center">
                   <UserX aria-hidden="true" className="mx-auto h-6 w-6 text-destructive" />
-                  <h2 className="text-lg font-semibold">{t('deleteAccount.requestTitle')}</h2>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
+                  <h2 className="text-lg font-semibold md:text-xl">{t('deleteAccount.requestTitle')}</h2>
+                  <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
                     {t('deleteAccount.requestDescription')}
                   </p>
                 </header>
 
                 <section className="space-y-1">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold">
+                  <h3 className="flex items-center gap-2 text-base font-semibold md:text-lg">
                     <ShieldCheck aria-hidden="true" className="h-4 w-4 text-icon-shield" />
                     {t('deleteAccount.identityVerification')}
                   </h3>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
+                  <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
                     {t('deleteAccount.identityDescription')}
                   </p>
                 </section>
 
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <label htmlFor="registered-phone" className="text-sm font-semibold">
+                    <label htmlFor="account-username" className="text-sm font-semibold md:text-base">
+                      {t('deleteAccount.username')}
+                    </label>
+                    <input
+                      id="account-username"
+                      name="username"
+                      type="text"
+                      autoComplete="username"
+                      value={username}
+                      aria-invalid={validationErrors.username}
+                      aria-describedby={
+                        validationErrors.username ? 'account-username-error' : undefined
+                      }
+                      onChange={(event) => {
+                        setUsername(event.target.value)
+                        if (event.target.value.trim()) {
+                          setValidationErrors((previous) => ({ ...previous, username: false }))
+                        }
+                      }}
+                      className={`${fieldClassName} h-10`}
+                      placeholder={t('deleteAccount.usernamePlaceholder')}
+                    />
+                    {validationErrors.username && (
+                      <p
+                        id="account-username-error"
+                        role="alert"
+                        className="text-sm text-destructive"
+                      >
+                        {t('deleteAccount.usernameRequired')}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="space-y-2">
+                    <label htmlFor="registered-phone" className="text-sm font-semibold md:text-base">
                       {t('deleteAccount.registeredPhone')}
                     </label>
                     <div className="flex gap-2">
@@ -180,7 +220,7 @@ export default function DeleteAccountPage() {
                               }))
                             }
                           }}
-                          className="h-full border-0 bg-transparent text-sm text-foreground outline-none focus:border-0 focus:shadow-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0"
+                          className="h-full border-0 bg-transparent text-base text-foreground outline-none focus:border-0 focus:shadow-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0"
                         >
                           <option value="mm">+95</option>
                           <option value="cn">+86</option>
@@ -217,7 +257,7 @@ export default function DeleteAccountPage() {
                       <p
                         id="registered-phone-error"
                         role="alert"
-                        className="text-xs text-destructive"
+                        className="text-sm text-destructive"
                       >
                         {t(
                           validationErrors.phoneNumber
@@ -229,13 +269,14 @@ export default function DeleteAccountPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="deletion-reason" className="text-sm font-semibold">
+                    <label htmlFor="deletion-reason" className="text-sm font-semibold md:text-base">
                       {t('deleteAccount.reasonLabel')}
                     </label>
                     <CommonDropdown
                       value={reason}
                       options={reasonOptions}
                       placeholder={t('deleteAccount.reasonPlaceholder')}
+                      className="[&_button]:text-base"
                       onChange={(value) => {
                         setReason(value)
                         if (value) {
@@ -244,14 +285,14 @@ export default function DeleteAccountPage() {
                       }}
                     />
                     {validationErrors.reason && (
-                      <p role="alert" className="text-xs text-destructive">
+                      <p role="alert" className="text-sm text-destructive">
                         {t('deleteAccount.reasonRequired')}
                       </p>
                     )}
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="additional-information" className="text-sm font-semibold">
+                    <label htmlFor="additional-information" className="text-sm font-semibold md:text-base">
                       {t('deleteAccount.additionalInformation')}
                     </label>
                     <textarea
@@ -267,14 +308,14 @@ export default function DeleteAccountPage() {
                 </div>
 
                 <section className="space-y-2">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold">
+                  <h3 className="flex items-center gap-2 text-base font-semibold md:text-lg">
                     <AlertTriangle aria-hidden="true" className="h-4 w-4 text-destructive" />
                     {t('deleteAccount.importantNotice')}
                   </h3>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
+                  <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
                     {t('deleteAccount.noticeDescription')}
                   </p>
-                  <label className="flex items-start gap-2 text-sm">
+                  <label className="flex items-start gap-2 text-sm md:text-base">
                     <input
                       type="checkbox"
                       className="mt-1 accent-app-primary"
@@ -292,7 +333,7 @@ export default function DeleteAccountPage() {
                     <span>{t('deleteAccount.consent')}</span>
                   </label>
                   {validationErrors.consent && (
-                    <p id="consent-error" role="alert" className="text-xs text-destructive">
+                    <p id="consent-error" role="alert" className="text-sm text-destructive">
                       {t('deleteAccount.consentRequired')}
                     </p>
                   )}
@@ -302,7 +343,7 @@ export default function DeleteAccountPage() {
                   type="submit"
                   disabled={isSubmitting}
                   aria-busy={isSubmitting}
-                  className="h-10 w-full rounded-lg bg-app-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-app-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="h-10 w-full rounded-lg bg-app-primary px-4 text-base font-semibold text-primary-foreground transition-colors hover:bg-app-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {t(
                     isSubmitting ? 'deleteAccount.submittingRequest' : 'deleteAccount.submitRequest'

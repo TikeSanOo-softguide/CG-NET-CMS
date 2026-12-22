@@ -1,6 +1,7 @@
 import { apiClient } from './client'
 
 export interface DeleteAccountRequest {
+  username: string
   phone_number: string
   reason: string
   additional_information?: string
