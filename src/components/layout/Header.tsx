@@ -8,9 +8,9 @@ export function Header() {
       <div className="container flex h-14 items-center justify-between gap-2 overflow-visible sm:gap-4 md:h-16">
         <Link to="/" className="flex h-full shrink-0 items-center" aria-label="Chen Guang Home">
           <img
-            src="/assets/logo/logo.svg"
+            src="/assets/logo/cg-net-logo.png"
             alt="Chen Guang logo"
-            className="block h-[38px] w-auto"
+            className="block h-[38px] w-auto rounded-full"
             loading="lazy"
           />
         </Link>
