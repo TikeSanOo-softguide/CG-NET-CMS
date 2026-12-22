@@ -812,7 +812,7 @@ export default function HomePage() {
               <img
                 src="/assets/logo/cg-net-logo.png"
                 alt="Chen Guang logo"
-                className="h-full w-full rounded-full object-contain"
+                className="h-full w-full rounded-[12px] object-contain"
                 loading="lazy"
               />
             </span>

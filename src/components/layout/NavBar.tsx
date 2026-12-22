@@ -168,7 +168,7 @@ export function NavBar() {
                   <img
                     src="/assets/logo/cg-net-logo.png"
                     alt="Chen Guang logo"
-                    className="block h-[30px] w-auto rounded-full"
+                    className="block h-[30px] w-auto rounded-[12px]"
                     loading="lazy"
                   />
                 </Link>
