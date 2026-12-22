@@ -10,5 +10,5 @@ export interface DeleteAccountRequest {
 export async function submitDeleteAccountRequest(
   request: DeleteAccountRequest
 ): Promise<void> {
-  await apiClient.post('/customer/delete-account', request)
+  await apiClient.post('/delete-account', request)
 }
