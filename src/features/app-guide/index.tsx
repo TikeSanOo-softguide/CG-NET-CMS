@@ -20,6 +20,9 @@ import { Button } from '@/components/ui/button'
 import { ChevronLeft, ChevronRight, Wifi } from 'lucide-react'
 import { motion } from "motion/react";
 
+// Temporarily hide the complete interactive app guide section.
+const SHOW_USER_GUIDE_SECTION = false
+
 export default function AppGuidePage() {
   const { t } = useTranslation()
   usePageTitle(t('appGuide.pageTitle'))
@@ -57,7 +60,7 @@ export default function AppGuidePage() {
   }
 
   useEffect(() => {
-    if (userInteracted || reduceMotion) return;
+    if (!SHOW_USER_GUIDE_SECTION || userInteracted || reduceMotion) return;
     const timer = window.setInterval(() => {
       setDirection(1);
       setActiveStep((current) => (current + 1) % totalSteps);
@@ -193,6 +196,8 @@ export default function AppGuidePage() {
             })}
           </div>
 
+          {SHOW_USER_GUIDE_SECTION && (
+            <>
           <SectionHeading
             eyebrow="User Guide"
             title="How to Use the Chen Guang App"
@@ -343,6 +348,8 @@ export default function AppGuidePage() {
               </div>
             </div>
           </section>
+            </>
+          )}
 
           {/* Detailed steps accordion */}
           <h2

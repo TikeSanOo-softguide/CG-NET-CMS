@@ -166,9 +166,9 @@ export function NavBar() {
                   className="flex h-12 items-center justify-center"
                 >
                   <img
-                    src="/assets/logo/logo.svg"
+                    src="/assets/logo/cg-net-logo.png"
                     alt="Chen Guang logo"
-                    className="block h-[30px] w-auto"
+                    className="block h-[30px] w-auto rounded-[12px]"
                     loading="lazy"
                   />
                 </Link>

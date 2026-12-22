@@ -70,9 +70,9 @@ export default function AppVersionPage() {
         <div className="mx-auto flex max-w-xl flex-col items-center justify-center text-center">
           <div className="mb-6 flex h-20 w-20 items-center justify-center overflow-hidden rounded-[12px] border border-white bg-font-blue shadow-soft md:h-20 md:w-20">
             <img
-              src="/assets/logo/logo.svg"
+              src="/assets/logo/cg-net-logo.png"
               alt="Chen Guang App Icon"
-              className="h-20 w-20 p-2 object-contain md:h-20 md:w-20 md:p-3"
+              className="h-20 w-20 rounded-[12px] p-2 object-contain md:h-20 md:w-20 md:p-3"
             />
           </div>
 

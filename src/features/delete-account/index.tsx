@@ -23,6 +23,7 @@ export default function DeleteAccountPage() {
   const title = t('deleteAccount.title')
   const successTitle = t('deleteAccount.successTitle')
   const [reason, setReason] = useState('')
+  const [username, setUsername] = useState('')
   const [phoneCountry, setPhoneCountry] = useState<PhoneCountry>('mm')
   const [phoneNumber, setPhoneNumber] = useState('')
   const [additionalInformation, setAdditionalInformation] = useState('')
@@ -30,6 +31,7 @@ export default function DeleteAccountPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [requestSubmitted, setRequestSubmitted] = useState(false)
   const [validationErrors, setValidationErrors] = useState({
+    username: false,
     phoneNumber: false,
     phoneNumberInvalid: false,
     reason: false,
@@ -60,6 +62,7 @@ export default function DeleteAccountPage() {
         ? myanmarPhoneRegex.test(internationalPhoneNumber)
         : chinaPhoneRegex.test(internationalPhoneNumber)
     const errors = {
+      username: !username.trim(),
       phoneNumber: !phoneNumber.trim(),
       phoneNumberInvalid: Boolean(phoneNumber.trim()) && !isPhoneNumberValid,
       reason: !reason,
@@ -74,6 +77,7 @@ export default function DeleteAccountPage() {
     try {
       const additionalInfo = additionalInformation.trim()
       await submitDeleteAccountRequest({
+        username: username.trim(),
         phone_number: internationalPhoneNumber,
         reason,
         ...(additionalInfo ? { additional_information: additionalInfo } : {}),
@@ -115,12 +119,14 @@ export default function DeleteAccountPage() {
                 to="/delete-account"
                 onClick={() => {
                   setRequestSubmitted(false)
+                  setUsername('')
                   setPhoneCountry('mm')
                   setPhoneNumber('')
                   setReason('')
                   setAdditionalInformation('')
                   setConsent(false)
                   setValidationErrors({
+                    username: false,
                     phoneNumber: false,
                     phoneNumberInvalid: false,
                     reason: false,
@@ -157,15 +163,17 @@ export default function DeleteAccountPage() {
                     <UserX aria-hidden="true" className="h-6 w-6" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h2 className="text-lg font-semibold tracking-tight text-app-primary sm:text-xl md:text-2xl">{t('deleteAccount.requestTitle')}</h2>
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                      <h2 className="min-w-0 text-lg font-semibold tracking-tight text-app-primary sm:text-xl md:text-2xl">{t('deleteAccount.requestTitle')}</h2>
+                      <Badge variant="outline" className="max-w-full shrink-0 gap-1.5 border-app-primary/20 bg-app-primary/[0.04] px-2.5 py-1 text-[11px] leading-4 text-app-primary sm:text-xs">
+                        <LockKeyhole aria-hidden="true" className="h-3 w-3 shrink-0" />
+                        <span className="whitespace-normal">{t('deleteAccount.identityVerification')}</span>
+                      </Badge>
+                    </div>
                     <p className="mt-1 text-[15px] leading-6 text-muted-foreground sm:mt-1.5 sm:text-base sm:leading-7">
                       {t('deleteAccount.requestDescription')}
                     </p>
                   </div>
-                  <Badge variant="outline" className="gap-1.5 border-app-primary/20 bg-app-primary/[0.04] px-2.5 py-1 text-[11px] text-app-primary sm:px-3 sm:py-1.5 sm:text-xs">
-                    <LockKeyhole aria-hidden="true" className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                    {t('deleteAccount.identityVerification')}
-                  </Badge>
                 </header>
 
                 <section className="flex gap-3 rounded-2xl bg-app-primary/[0.045] p-4 sm:p-5">
@@ -238,7 +246,7 @@ export default function DeleteAccountPage() {
                       <p
                         id="registered-phone-error"
                         role="alert"
-                        className="text-xs text-destructive"
+                        className="text-sm text-destructive"
                       >
                         {t(
                           validationErrors.phoneNumber
@@ -257,6 +265,7 @@ export default function DeleteAccountPage() {
                       value={reason}
                       options={reasonOptions}
                       placeholder={t('deleteAccount.reasonPlaceholder')}
+                      className="[&_button]:text-base"
                       onChange={(value) => {
                         setReason(value)
                         if (value) {
@@ -265,7 +274,7 @@ export default function DeleteAccountPage() {
                       }}
                     />
                     {validationErrors.reason && (
-                      <p role="alert" className="text-xs text-destructive">
+                      <p role="alert" className="text-sm text-destructive">
                         {t('deleteAccount.reasonRequired')}
                       </p>
                     )}
@@ -315,7 +324,7 @@ export default function DeleteAccountPage() {
                     <span>{t('deleteAccount.consent')}</span>
                   </label>
                   {validationErrors.consent && (
-                    <p id="consent-error" role="alert" className="text-xs text-destructive">
+                    <p id="consent-error" role="alert" className="text-sm text-destructive">
                       {t('deleteAccount.consentRequired')}
                     </p>
                   )}
