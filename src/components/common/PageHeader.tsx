@@ -7,6 +7,8 @@ interface PageHeaderProps {
   children?: React.ReactNode
   titleClassName?: string
   subtitleClassName?: string
+  subtitleMark?: React.ReactNode
+  className?: string
 }
 
 export function PageHeader({
@@ -15,11 +17,13 @@ export function PageHeader({
   children,
   titleClassName,
   subtitleClassName,
+  subtitleMark,
+  className,
 }: PageHeaderProps) {
   const contentRef = useGsapReveal<HTMLDivElement>({ mode: 'fade' })
 
   return (
-    <div className="bg-app-primary text-white py-10 sm:py-12 md:py-16">
+    <div className={cn('bg-app-primary text-white py-10 sm:py-12 md:py-16', className)}>
       <div ref={contentRef} className="container">
         <h1
           className={cn(
@@ -30,14 +34,17 @@ export function PageHeader({
           {title}
         </h1>
         {subtitle && (
-          <p
-            className={cn(
-              'max-w-5xl text-[15px] leading-[1.8] text-blue-100 md:text-[16px] lg:text-body-lg',
-              subtitleClassName
-            )}
-          >
-            {subtitle}
-          </p>
+          <div className="flex max-w-5xl items-start gap-2.5">
+            {subtitleMark && <span className="mt-1 shrink-0 text-blue-100" aria-hidden="true">{subtitleMark}</span>}
+            <p
+              className={cn(
+                'text-[15px] leading-[1.8] text-blue-100 md:text-[16px] lg:text-body-lg',
+                subtitleClassName
+              )}
+            >
+              {subtitle}
+            </p>
+          </div>
         )}
         {children}
       </div>

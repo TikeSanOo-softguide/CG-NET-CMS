@@ -8,10 +8,11 @@ import { toast } from '@/hooks/useToast'
 import { Card, CardContent } from '@/components/ui/card'
 import { ApiError } from '@/lib/api/errors'
 import { submitDeleteAccountRequest } from '@/lib/api/delete-account.api'
-import { AlertTriangle, CheckCircle2, ShieldCheck, UserX } from 'lucide-react'
+import { AlertTriangle, Check, CheckCircle2, LockKeyhole, ShieldCheck, UserX } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 
 const fieldClassName =
-  'w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-app-primary'
+  'w-full rounded-xl border border-input bg-background px-3.5 text-[15px] text-foreground placeholder:text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-app-primary/30 focus-visible:border-app-primary/50'
 const myanmarPhoneRegex = /^\+959\d{7,9}$/
 const chinaPhoneRegex = /^\+861[3-9]\d{9}$/
 
@@ -93,12 +94,21 @@ export default function DeleteAccountPage() {
   if (requestSubmitted) {
     return (
       <main>
-        <PageHeader title={successTitle} />
-        <section className="container py-8 md:py-12">
-          <Card className="mx-auto max-w-xl border-border bg-card text-card-foreground shadow-soft">
-            <CardContent className="flex flex-col items-center gap-5 p-8 text-center">
-              <CheckCircle2 aria-hidden="true" className="h-14 w-14 text-icon-shield" />
-              <p className="max-w-md leading-relaxed text-muted-foreground">
+        <PageHeader
+          title={successTitle}
+          titleClassName="!mb-1 text-lg tracking-tight sm:text-[21px] md:text-[25px] lg:text-[30px]"
+        />
+        <section className="container py-8 sm:py-10 md:py-12">
+          <Card className="mx-auto max-w-xl rounded-xl border border-white bg-app-surface text-card-foreground shadow-soft">
+            <CardContent className="flex flex-col items-center gap-5 p-7 text-center sm:p-10">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+                <CheckCircle2 aria-hidden="true" className="h-8 w-8" />
+              </div>
+              <Badge variant="outline" className="gap-1.5 border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-700">
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                {successTitle}
+              </Badge>
+              <p className="max-w-md text-[15px] leading-6 text-muted-foreground sm:text-base sm:leading-7">
                 {t('deleteAccount.successDescription')}
               </p>
               <Link
@@ -117,7 +127,7 @@ export default function DeleteAccountPage() {
                     consent: false,
                   })
                 }}
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-app-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-app-primary/90"
+                className="inline-flex h-11 items-center justify-center rounded-xl bg-app-primary px-6 text-sm font-semibold tracking-wide text-primary-foreground transition-colors hover:bg-app-primary/90"
               >
                 {t('nav.home')}
               </Link>
@@ -130,37 +140,48 @@ export default function DeleteAccountPage() {
 
   return (
     <main>
-      <PageHeader title={title} />
-      <section className="container py-8 md:py-12">
+      <PageHeader
+        title={title}
+        subtitle={t('deleteAccount.requestDescription')}
+        titleClassName="!mb-1 text-lg tracking-tight sm:text-[21px] md:text-[25px] lg:text-[30px]"
+        subtitleClassName="text-[13px] leading-5 tracking-normal md:text-sm md:leading-5 lg:text-[15px] lg:leading-6"
+        subtitleMark={<Check className="h-4 w-4" strokeWidth={2.5} />}
+      />
+      <section className="container py-7 sm:py-9 md:py-12">
         <div className="mx-auto grid max-w-3xl grid-cols-1 items-center gap-4">
-          <Card className="overflow-hidden border-border bg-card text-card-foreground shadow-soft">
-            <CardContent className="space-y-5 p-4 sm:p-6">
-              <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                <header className="space-y-2 text-center">
-                  <UserX aria-hidden="true" className="mx-auto h-6 w-6 text-destructive" />
-                  <h2 className="text-lg font-semibold">{t('deleteAccount.requestTitle')}</h2>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {t('deleteAccount.requestDescription')}
-                  </p>
+          <Card className="overflow-hidden rounded-xl border border-app-primary/15 bg-app-surface text-card-foreground shadow-soft">
+            <CardContent className="space-y-5 p-4 sm:space-y-6 sm:p-6 md:p-8">
+              <form onSubmit={handleSubmit} className="space-y-5 tracking-normal sm:space-y-6" noValidate>
+                <header className="flex flex-col items-start gap-4 border-b border-border/70 pb-5 sm:flex-row sm:items-center">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-app-primary/10 text-app-primary">
+                    <UserX aria-hidden="true" className="h-6 w-6" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-lg font-semibold tracking-tight text-app-primary sm:text-xl md:text-2xl">{t('deleteAccount.requestTitle')}</h2>
+                    <p className="mt-1 text-[15px] leading-6 text-muted-foreground sm:mt-1.5 sm:text-base sm:leading-7">
+                      {t('deleteAccount.requestDescription')}
+                    </p>
+                  </div>
+                  <Badge variant="outline" className="gap-1.5 border-app-primary/20 bg-app-primary/[0.04] px-2.5 py-1 text-[11px] text-app-primary sm:px-3 sm:py-1.5 sm:text-xs">
+                    <LockKeyhole aria-hidden="true" className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                    {t('deleteAccount.identityVerification')}
+                  </Badge>
                 </header>
 
-                <section className="space-y-1">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold">
-                    <ShieldCheck aria-hidden="true" className="h-4 w-4 text-icon-shield" />
-                    {t('deleteAccount.identityVerification')}
-                  </h3>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
+                <section className="flex gap-3 rounded-2xl bg-app-primary/[0.045] p-4 sm:p-5">
+                  <ShieldCheck aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-app-primary" />
+                  <p className="text-[15px] leading-6 text-muted-foreground sm:text-base sm:leading-7">
                     {t('deleteAccount.identityDescription')}
                   </p>
                 </section>
 
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    <label htmlFor="registered-phone" className="text-sm font-semibold">
+                <div className="space-y-5">
+                  <div className="space-y-2.5">
+                    <label htmlFor="registered-phone" className="text-sm font-semibold tracking-normal text-foreground sm:text-[15px]">
                       {t('deleteAccount.registeredPhone')}
                     </label>
                     <div className="flex gap-2">
-                      <div className="flex h-10 shrink-0 items-center gap-2 rounded-lg border border-input bg-background px-2 focus:border-0 focus:shadow-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
+                      <div className="flex h-11 shrink-0 items-center gap-2 rounded-xl border border-input bg-background px-3 focus:border-0 focus:shadow-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
                         <img
                           src={`/assets/flags/${phoneCountry}.svg`}
                           alt=""
@@ -180,7 +201,7 @@ export default function DeleteAccountPage() {
                               }))
                             }
                           }}
-                          className="h-full border-0 bg-transparent text-sm text-foreground outline-none focus:border-0 focus:shadow-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0"
+                          className="h-full border-0 bg-transparent text-sm font-medium text-foreground outline-none focus:border-0 focus:shadow-none focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0"
                         >
                           <option value="mm">+95</option>
                           <option value="cn">+86</option>
@@ -209,7 +230,7 @@ export default function DeleteAccountPage() {
                             phoneNumberInvalid: false,
                           }))
                         }}
-                        className={`${fieldClassName} h-10 min-w-0 flex-1`}
+                        className={`${fieldClassName} h-11 min-w-0 flex-1`}
                         placeholder={t('deleteAccount.phonePlaceholder')}
                       />
                     </div>
@@ -228,8 +249,8 @@ export default function DeleteAccountPage() {
                     )}
                   </div>
 
-                  <div className="space-y-2">
-                    <label htmlFor="deletion-reason" className="text-sm font-semibold">
+                  <div className="space-y-2.5">
+                    <label htmlFor="deletion-reason" className="text-sm font-semibold tracking-normal text-foreground sm:text-[15px]">
                       {t('deleteAccount.reasonLabel')}
                     </label>
                     <CommonDropdown
@@ -250,8 +271,8 @@ export default function DeleteAccountPage() {
                     )}
                   </div>
 
-                  <div className="space-y-2">
-                    <label htmlFor="additional-information" className="text-sm font-semibold">
+                  <div className="space-y-2.5">
+                    <label htmlFor="additional-information" className="text-sm font-semibold tracking-normal text-foreground sm:text-[15px]">
                       {t('deleteAccount.additionalInformation')}
                     </label>
                     <textarea
@@ -260,24 +281,26 @@ export default function DeleteAccountPage() {
                       rows={3}
                       value={additionalInformation}
                       onChange={(event) => setAdditionalInformation(event.target.value)}
-                      className={`${fieldClassName} min-h-20 resize-y py-2`}
+                      className={`${fieldClassName} min-h-24 resize-y py-3`}
                       placeholder={t('deleteAccount.additionalPlaceholder')}
                     />
                   </div>
                 </div>
 
-                <section className="space-y-2">
-                  <h3 className="flex items-center gap-2 text-sm font-semibold">
-                    <AlertTriangle aria-hidden="true" className="h-4 w-4 text-destructive" />
+                <section className="space-y-3 rounded-2xl border border-amber-200/70 bg-amber-50/70 p-4 sm:p-5">
+                  <h3 className="flex items-center gap-2.5 text-sm font-semibold text-amber-950 sm:text-[15px]">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                      <AlertTriangle aria-hidden="true" className="h-4 w-4" />
+                    </span>
                     {t('deleteAccount.importantNotice')}
                   </h3>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
+                  <p className="text-sm leading-6 text-amber-950/75 sm:text-[15px] sm:leading-7">
                     {t('deleteAccount.noticeDescription')}
                   </p>
-                  <label className="flex items-start gap-2 text-sm">
+                  <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-white/70 p-3 text-sm leading-6 text-foreground sm:text-[15px] sm:leading-7">
                     <input
                       type="checkbox"
-                      className="mt-1 accent-app-primary"
+                      className="mt-1 h-4 w-4 shrink-0 accent-app-primary"
                       checked={consent}
                       aria-invalid={validationErrors.consent}
                       aria-describedby={validationErrors.consent ? 'consent-error' : undefined}
@@ -302,7 +325,7 @@ export default function DeleteAccountPage() {
                   type="submit"
                   disabled={isSubmitting}
                   aria-busy={isSubmitting}
-                  className="h-10 w-full rounded-lg bg-app-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-app-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="h-11 w-full rounded-xl bg-app-primary px-5 text-sm font-semibold tracking-normal text-primary-foreground transition-all hover:bg-app-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-app-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:h-12 sm:text-[15px] md:text-base"
                 >
                   {t(
                     isSubmitting ? 'deleteAccount.submittingRequest' : 'deleteAccount.submitRequest'
