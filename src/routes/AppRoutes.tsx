@@ -12,6 +12,7 @@ const PromotionDetailPage = lazy(() => import('@/features/promotion/PromotionDet
 const AppGuidePage = lazy(() => import('@/features/app-guide'))
 const AppVersionPage = lazy(() => import('@/features/app-version'))
 const PrivacyPage = lazy(() => import('@/features/privacy-policy'))
+const DeleteAccountPage = lazy(() => import('@/features/delete-account'))
 const AboutPage = lazy(() => import('@/features/about'))
 const NotFoundPage = lazy(() => import('@/features/not-found'))
 const AvailableLocationPage = lazy(() => import('@/features/available-location'))
@@ -63,6 +64,7 @@ export function AppRoutes() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/privacy-policy" element={<PrivacyPage />} />
         <Route path="/contact-us" element={<ContactPage />} />
+        <Route path="/delete-account" element={<DeleteAccountPage />} />
         <Route
           path="/available-location"
           element={<AvailableLocationPage state={null} area={null} />}
