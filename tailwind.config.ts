@@ -80,7 +80,7 @@ const config: Config = {
           'gradient-font': 'var(--gradient-font)',
         },
         app: {
-          primary: 'var(--color-primary)', //primary color
+          primary: 'rgb(var(--color-primary-rgb) / <alpha-value>)', //primary color
           secondary: 'var(--color-secondary)',
           hover: 'var(--color-hover)', //button hover
           bar: 'var(--color-bar)', //stat bar

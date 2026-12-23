@@ -4,6 +4,7 @@
   --color-subtitle-white-hero: #ffffffd9;
 
   --color-primary: #0100ca;
+  --color-primary-rgb: 1 0 202;
   --color-secondary: #0100ca;
   --color-hover: #0100ca;
   --color-bar: #0100ca;
@@ -60,6 +61,7 @@
 
   /* Border Beam */
   --color-primary: #004ac6;
+  --color-primary-rgb: 0 74 198;
   --color-secondary: #2563eb;
 
   /* Font */

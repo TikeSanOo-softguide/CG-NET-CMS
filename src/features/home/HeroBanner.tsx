@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useBanners } from '@/hooks/useBanner'
 import { cn } from '@/lib/utils'
 import type { SupportedLanguage } from '@/lib/i18n/languages'
@@ -12,6 +13,7 @@ interface HeroBannerProps {
 }
 
 export function HeroBanner({ lang }: HeroBannerProps) {
+  const { t } = useTranslation()
   const { data: allBanners, isLoading } = useBanners()
   const slides = allBanners?.filter((banner) => banner.type === 'web_background')
   const [current, setCurrent] = useState(0)
@@ -150,10 +152,11 @@ export function HeroBanner({ lang }: HeroBannerProps) {
             <div
               className="
               absolute inset-x-0 bottom-0
-              h-20
-              sm:h-32
+              h-28
+              sm:h-48
               bg-gradient-to-t
-              from-black/25
+              from-slate-950/70
+              via-slate-950/30
               to-transparent
             "
               aria-hidden="true"
@@ -161,6 +164,16 @@ export function HeroBanner({ lang }: HeroBannerProps) {
           </div>
         )
       })}
+
+      {/* Banner subtitle */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-11 z-20 sm:bottom-20">
+        <div className="container">
+          <p className="flex max-w-xl items-start gap-2 text-sm font-normal leading-6 tracking-normal text-white/95 drop-shadow-[0_1px_10px_rgba(15,23,42,0.45)] sm:max-w-2xl sm:items-center sm:text-[15px] sm:leading-7">
+            <Check aria-hidden="true" className="mt-1 h-3.5 w-3.5 shrink-0 sm:mt-0" strokeWidth={2.5} />
+            <span>{t('home.heroSubtitle')}</span>
+          </p>
+        </div>
+      </div>
 
       {/* Previous / Next buttons */}
       {total > 1 && (

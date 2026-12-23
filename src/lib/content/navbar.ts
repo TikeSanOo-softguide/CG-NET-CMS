@@ -1,4 +1,5 @@
 import {
+  FileText,
   MapPin,
   MessageCircle,
   ShieldCheck,
@@ -43,6 +44,12 @@ export const SUPPORT_CATEGORIES = [
     labelKey: 'footer.privacyPolicy',
     icon: ShieldCheck,
     to: '/privacy-policy',
+  },
+  {
+    key: 'terms-of-service',
+    labelKey: 'legal.termsTitle',
+    icon: FileText,
+    to: '/terms-of-service',
   },
 ]
 
