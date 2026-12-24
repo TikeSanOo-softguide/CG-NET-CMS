@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { HelmetProvider } from 'react-helmet-async'
 import { useTranslation } from 'react-i18next'
-import { normalizeLanguage } from '@/lib/i18n'
+import { normalizeLanguage, SUPPORTED_LANGUAGES } from '@/lib/i18n'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { AppRoutes } from '@/routes/AppRoutes'
@@ -30,6 +30,26 @@ const queryClient = new QueryClient({
 
 function AppContent() {
   const { i18n } = useTranslation()
+
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    const requestedLanguage = SUPPORTED_LANGUAGES.find(
+      (language) => language === url.searchParams.get('lang')
+    )
+
+    if (url.searchParams.has('lang')) {
+      url.searchParams.delete('lang')
+      window.history.replaceState(
+        window.history.state,
+        '',
+        `${url.pathname}${url.search}${url.hash}`
+      )
+    }
+
+    if (requestedLanguage && normalizeLanguage(i18n.language) !== requestedLanguage) {
+      void i18n.changeLanguage(requestedLanguage)
+    }
+  }, [i18n])
 
   useEffect(() => {
     document.documentElement.lang = normalizeLanguage(i18n.language)
